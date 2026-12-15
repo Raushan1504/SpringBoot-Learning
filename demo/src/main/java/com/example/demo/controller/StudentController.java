@@ -4,10 +4,9 @@ import com.example.demo.entity.Student;
 import com.example.demo.service.StudentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/students")
@@ -22,13 +21,51 @@ public class StudentController {
 
 
 
-    @PostMapping("/create")
-    public ResponseEntity<Student> create(@RequestBody Student student) {
 
-        System.out.println("Inside student controller");
-        Student s1 = studentService.create(student);
-        System.out.println("Exiting student controller");
-        return ResponseEntity.status(HttpStatus.CREATED).body(s1);
+
+    @PostMapping("/create")
+    public ResponseEntity<Student> create(@RequestBody Student student){
+        Student stud1 = studentService.createStudent(student);
+
+        if(stud1 == null){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+
+        return new ResponseEntity<>(stud1, HttpStatus.OK);
+    }
+
+
+
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Student> getById(@PathVariable Long id){
+
+        Student stud1 = studentService.getStudent(id);
+
+
+
+        if(stud1 == null){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+
+        return new ResponseEntity<>(stud1, HttpStatus.OK);
+
+    }
+
+
+    @GetMapping("/get")
+    public  ResponseEntity<List> getAllStudent(){
+
+        List<Student> stud1 = studentService.getAllStudent();
+        if(stud1.isEmpty() ){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+
+        return new ResponseEntity<>(stud1, HttpStatus.OK);
+
     }
 
 

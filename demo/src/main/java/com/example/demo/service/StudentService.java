@@ -6,6 +6,9 @@ import com.example.demo.repository.StudentRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.List;
+import java.util.Optional;
 //to tell springboot this is a service class
 
 
@@ -16,12 +19,37 @@ public class StudentService {
 
     public StudentService(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+
     }
-    //business logic
-    public Student create(@RequestBody Student student) {
-         Student data = studentRepository.saveToDB(student);
 
 
-         return data;
+    public Student createStudent(Student student) {
+        Student StudeResp = studentRepository.save(student);
+        return StudeResp;
     }
+
+
+    public Student getStudent(Long id) {
+        Optional<Student> sp = studentRepository.findById(id);
+
+
+        if (sp.isPresent()) {
+            return sp.get();
+        }
+
+
+        return null;
+    }
+
+
+    public List<Student> getAllStudent() {
+        List<Student> studentData = studentRepository.findAll();
+
+        if (studentData.isEmpty()) {
+            return null;
+        }
+
+        return studentData;
+    }
+
 }
