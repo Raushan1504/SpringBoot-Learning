@@ -3,6 +3,7 @@ package com.example.demo.service;
 
 import com.example.demo.entity.Student;
 import com.example.demo.repository.StudentRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -50,6 +51,42 @@ public class StudentService {
         }
 
         return studentData;
+    }
+
+
+
+
+    public Student updateRecord(Long id, Student updateStudent) {
+
+
+            Student oldstudent = getStudent(id);
+            if(oldstudent == null) {
+                return null;
+            }
+
+            oldstudent.setName(updateStudent.getName());
+            oldstudent.setAge(updateStudent.getAge());
+            oldstudent.setSubject(updateStudent.getSubject());
+            oldstudent.setEmail(updateStudent.getEmail());
+            oldstudent.setRANO(updateStudent.getRANO());
+
+
+
+            return studentRepository.save(oldstudent);
+
+
+
+
+    }
+
+
+    public Boolean deleteStudent(Long id) {
+         Boolean student = studentRepository.findById(id).isPresent();
+         if(!student) {
+             return false;
+         }
+         studentRepository.deleteById(id);
+         return true;
     }
 
 }
