@@ -3,6 +3,7 @@ package com.example.demo.service;
 
 import com.example.demo.entity.Student;
 import com.example.demo.repository.StudentRepository;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
@@ -40,8 +41,6 @@ public class StudentService {
         return null;
 
     }
-
-
     public List<Student> getAllStudent() {
         List<Student> studentData = studentRepository.findAll();
 
@@ -51,13 +50,9 @@ public class StudentService {
 
         return studentData;
     }
-
-
-
-
     public Student updateRecord(Long id, Student updateStudent) {
 
-
+            updateStudent.setiSdeleted(false);
             Student oldstudent = getStudent(id);
             if(oldstudent == null) {
                 return null;

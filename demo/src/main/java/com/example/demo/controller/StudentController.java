@@ -12,17 +12,10 @@ import java.util.List;
 @RequestMapping("/api/students")
 public class StudentController {
 
-
-
     private StudentService studentService;
     public StudentController(StudentService studentService){
         this.studentService = studentService;
     }
-
-
-
-
-
     @PostMapping("/create")
     public ResponseEntity<Student> create(@RequestBody Student student){
         Student stud1 = studentService.createStudent(student);
@@ -35,11 +28,8 @@ public class StudentController {
         return new ResponseEntity<>(stud1, HttpStatus.OK);
     }
 
-
-
-
-    @GetMapping("/get/{id}")
-    public ResponseEntity<Student> getById(@PathVariable Long id){
+    @GetMapping("/get")
+    public ResponseEntity<Student> getById(@RequestParam Long id){
 
         Student stud1 = studentService.getStudent(id);
 
@@ -69,8 +59,8 @@ public class StudentController {
     }
 
 
-    @PutMapping("/update{id}")
-    public ResponseEntity<Student> update(@PathVariable Long id,@RequestBody Student student){
+    @PutMapping("/update")
+    public ResponseEntity<Student> update(@RequestParam Long id,@RequestBody Student student){
 
 
         Student stud1 = studentService.updateRecord(id, student);
@@ -80,19 +70,20 @@ public class StudentController {
         }
         return new ResponseEntity<>(stud1, HttpStatus.OK);
     }
-
-
     @DeleteMapping("/delete/{id}")
-
     public String delete(@PathVariable Long id){
         Boolean stud1 = studentService.deleteStudent(id);
-
-
-
         if(!stud1){
             return "Student not found";
         }
-
+        return "Student deleted";
+    }
+    @PatchMapping("/soft-delete")
+    public String soft_delete(@RequestParam Long id){
+        Boolean stud1 = studentService.softDeleteStudent(id);
+        if(!stud1){
+            return "Student not found";
+        }
 
         return "Student deleted";
     }
