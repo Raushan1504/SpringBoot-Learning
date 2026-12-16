@@ -27,6 +27,12 @@ public class StudentService {
 
     public Student createStudent(Student student) {
         student.setiSdeleted(false);
+        String rollNo = student.getRANO();
+
+        int RANO = Integer.parseInt(rollNo);
+        if(RANO < 100 || RANO > 1000) {
+            return null;
+        }
         Student StudeResp = studentRepository.save(student);
         return StudeResp;
     }
