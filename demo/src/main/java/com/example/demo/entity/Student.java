@@ -12,6 +12,7 @@ public class Student {
     private String email;
     private String RANO;
     private String Subject;
+    private boolean iSdeleted;
 
     public String getName() {
         return name;
@@ -51,5 +52,12 @@ public class Student {
 
     public void setSubject(String subject) {
         Subject = subject;
+    }
+
+    public boolean getiSdeleted() {
+        return iSdeleted;
+    }
+    public void setiSdeleted(boolean iSdeleted) {
+        this.iSdeleted = iSdeleted;
     }
 }
